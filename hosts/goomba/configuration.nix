@@ -31,7 +31,7 @@
     bruno
     bruno-cli
     hoppscotch
-    yaak
+    # yaak
   ];
 
   nixpkgs.config.permittedInsecurePackages = [
