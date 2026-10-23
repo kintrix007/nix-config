@@ -4,6 +4,10 @@
 
 Make sure to use `./rebuild.sh` instead of `nixos-rebuild`.
 
+## Npins
+
+It uses `npins` now! yay!
+
 ## Setup
 
 ```sh
