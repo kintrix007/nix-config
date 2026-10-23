@@ -35,7 +35,7 @@
     gdb
     gf # A nice GDB Frontend (exe: gf2)
 
-    nodejs
+    nodejs_26
     typescript-language-server
 
     python3

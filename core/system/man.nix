@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   documentation.enable = true;
@@ -11,7 +11,7 @@
     man-pages
     man-pages-posix
     # linux-doc
-    linux-manual
+    # linux-manual
     linuxHeaders
 
     # For some reason this is separate from clang
