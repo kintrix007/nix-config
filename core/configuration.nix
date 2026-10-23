@@ -5,11 +5,9 @@
 { lib, pkgs, ... }:
 
 let
-  rev = "nixos-25.05-small";
-  oldpkgs = import (fetchTarball {
-    url = "https://github.com/NixOS/nixpkgs/archive/${rev}.tar.gz";
-    sha256 = "sha256:0v6bd1xk8a2aal83karlvc853x44dg1n4nk08jg3dajqyy0s98np";
-  }) { };
+  sources = import ../npins;
+  sourcesPublicAttrs = (lib.filterAttrs (k: v: !(lib.strings.hasPrefix "__" k))) sources;
+  oldpkgs = import sources.oldpkgs { };
 in
 {
   imports = [
@@ -22,6 +20,18 @@ in
     ./terminal
   ];
 
+  # Turn system npins pins too lookup paths: e.g. <nixpkgs>
+  nix.channel.enable = false;
+  nix.nixPath = lib.mapAttrsToList (k: v: "${k}=${v}") sourcesPublicAttrs;
+
+  # Turn system npins pins into entries in the flake registry
+  nix.registry = lib.mapAttrs (_: path: {
+    to = {
+      type = "path";
+      inherit path;
+    };
+  }) sourcesPublicAttrs;
+
   # Nix settings
   nix.settings.experimental-features = [
     "nix-command"
@@ -29,6 +39,7 @@ in
     "pipe-operators"
   ];
   nixpkgs.config.allowUnfree = true;
+
 
   time.timeZone = lib.mkDefault "Europe/Amsterdam";
 
@@ -187,7 +198,7 @@ in
 
         alias = {
           unstage = "restore --staged";
-          tree  = "log --graph --oneline --abbrev-commit --decorate";
+          tree = "log --graph --oneline --abbrev-commit --decorate";
         };
       };
     };
@@ -220,9 +231,4 @@ in
   networking.firewall.allowedUDPPorts = (lib.range 16500 16700) ++ [ ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
-
-  # Copy the NixOS configuration file and link it from the resulting system
-  # (/run/current-system/configuration.nix). This is useful in case you
-  # accidentally delete configuration.nix.
-  system.copySystemConfiguration = true;
 }
