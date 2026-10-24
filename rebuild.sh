@@ -2,4 +2,4 @@
 
 set -euo pipefail
 
-sudo nixos-rebuild "$@" |& nom
+nixos-rebuild "$@" |& nom
