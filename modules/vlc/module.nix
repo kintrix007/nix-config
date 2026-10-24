@@ -5,6 +5,9 @@
   ...
 }:
 
+let
+  cfg = config.programs.vlc;
+in
 {
   options = {
     programs.vlc = {
@@ -23,7 +26,7 @@
       plugins = lib.mkOption {
         default = [ ];
         # TODO: List 2 plugins in the example once there are enough in nixpkgs
-        example = [ pkgs.vlc-bittorrent ];
+        example = lib.literalExpression "[ pkgs.vlc-bittorrent ]";
         type = with lib.types; listOf package;
         description = ''
           List of VLC plugins to use.
@@ -31,32 +34,23 @@
       };
     };
   };
-  config =
-    let
-      cfg = config.programs.vlc;
-    in
-    {
-      assertions = [ ];
+  config = lib.mkIf cfg.enable {
+    environment.systemPackages = [ cfg.package ];
 
-      environment.systemPackages = lib.mkIf cfg.enable (
-        [
-          cfg.package
-        ]
-        ++ cfg.plugins
-      );
-
-      environment.variables = lib.mkIf (cfg.enable && cfg.plugins != [ ]) {
-        # VLC_PLUGIN_PATH expects a single folder containing the user-supplied
-        # plugins, not a list of directories separated by a color (:). So we
-        # symlink the plugins together.
-        VLC_PLUGIN_PATH = pkgs.symlinkJoin {
-          name = "custom-vlc-plugins";
-          paths = cfg.plugins;
-        };
+    environment.variables = lib.mkIf (cfg.plugins != [ ]) {
+      # VLC_PLUGIN_PATH expects a single folder containing the user-supplied
+      # plugins, not a list of directories separated by a color (:). So we
+      # symlink the plugins together.
+      VLC_PLUGIN_PATH = pkgs.symlinkJoin {
+        name = "custom-vlc-plugins";
+        paths = cfg.plugins;
       };
-
-      networking.firewall.allowedTCPPorts = lib.mkIf (cfg.enable && cfg.chromecast.openFirewall) [
-        8010
-      ];
     };
+
+    networking.firewall.allowedTCPPorts = lib.mkIf cfg.chromecast.openFirewall [
+      8010
+    ];
+  };
+
+  meta.maintainers = with lib.maintainers; [ kintrix ];
 }
