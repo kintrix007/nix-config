@@ -22,6 +22,10 @@ ln -s ~/nixos-config /etx/nixos
 nixos-generate-config
 cd ~/nixos-config
 cp configuration.nix.skel configuration.nix
-vim configuration.nix  # Set host and stateVersion
+vim configuration.nix  # Set host
 ./rebuild.sh switch --upgrade
 ```
+
+# TODO
+
+Look into tuned-ppd

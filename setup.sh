@@ -23,5 +23,5 @@ cd "${BASH_SOURCE:-$0}"
 sudo ln -s "$PWD" /etc/nixos
 sudo nixos-generate-config
 cp configuration.nix.skel configuration.nix
-$EDITOR configuration.nix # Specify which host and stateVersion to use
+$EDITOR configuration.nix # Specify which host to use
 sudo nixos-rebuild switch --upgrade
