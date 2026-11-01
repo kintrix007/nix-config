@@ -1,6 +1,6 @@
-{ pkgs, ... }:
-
 let
+  sources = import ../../npins;
+  pkgs = import sources.neovim {};
   themes = with pkgs.vimPlugins; [
     sonokai
     kanagawa-nvim
@@ -55,6 +55,7 @@ in
 {
   programs.neovim = {
     enable = true;
+    package = pkgs.neovim-unwrapped;
     defaultEditor = true;
     viAlias = false;
     vimAlias = true;

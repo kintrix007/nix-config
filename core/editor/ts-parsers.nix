@@ -1,4 +1,4 @@
-{ pkgs }:
+{ pkgs, ... }:
 
 with pkgs.vimPlugins.nvim-treesitter-parsers;
 [
@@ -91,7 +91,7 @@ with pkgs.vimPlugins.nvim-treesitter-parsers;
   ocaml
   perl
   powershell
-  prolog
+  # prolog
   purescript
   python
   r
@@ -111,7 +111,7 @@ with pkgs.vimPlugins.nvim-treesitter-parsers;
   tcl
   teal
   terraform
-  tmux
+  # tmux
   toml
   tsx
   turtle
