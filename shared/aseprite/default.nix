@@ -1,5 +1,7 @@
-{ pkgs, config, ... }:
-
+let
+  sources = import ../../npins;
+  pkgs = import sources.aseprite { config.allowUnfree = true; };
+in
 {
   environment.systemPackages = with pkgs; [
     aseprite

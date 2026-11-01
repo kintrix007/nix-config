@@ -1,5 +1,12 @@
 {
   "pins": {
+    "aseprite": {
+      "type": "Channel",
+      "name": "nixos-unstable",
+      "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1105037.1c89083e451e/nixexprs.tar.xz",
+      "hash": "sha256-LOv16TsMYV2/8BUYnhSxHkOASe7es2ORbqMeLlZJ8Hc=",
+      "frozen": true
+    },
     "neovim": {
       "type": "Channel",
       "name": "nixos-unstable",
