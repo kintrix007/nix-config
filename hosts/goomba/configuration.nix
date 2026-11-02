@@ -23,6 +23,8 @@
     firefox-devedition
     dbeaver-bin
 
+    nvitop # NVidia power monitor (like htop)
+
     keepassxc
     wireguard-tools
 
@@ -39,9 +41,10 @@
   ];
 
   # For using Nvidia GPU from containers
-  # hardware.nvidia-container-toolkit.enable = true;
-  # services.xserver.videoDrivers = [ "nvidia" ];
-  # hardware.nvidia.open = true;
+  hardware.graphics.enable = true;
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.nvidia.open = true;
+  hardware.nvidia-container-toolkit.enable = true;
 
   programs = {
     _1password.enable = true;
