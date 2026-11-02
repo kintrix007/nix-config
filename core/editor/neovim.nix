@@ -7,7 +7,6 @@ let
     catppuccin-nvim
     onedarkpro-nvim
   ];
-  parsers = import ./ts-parsers.nix { inherit pkgs; };
   plugins =
     with pkgs.vimPlugins;
     [
@@ -22,7 +21,8 @@ let
       plenary-nvim
       undotree
 
-      nvim-treesitter
+      # nvim-treesitter.withAllGrammars
+      (nvim-treesitter.withPlugins (p: import ./ts-grammars.nix p))
       nvim-treesitter-context
       nvim-treesitter-endwise
       # nvim-treesitter-refactor
@@ -49,7 +49,6 @@ let
       # For the KMonad configuration language
       kmonad-vim
     ]
-    ++ parsers
     ++ themes;
 in
 {

@@ -1,7 +1,6 @@
-{ pkgs, ... }:
+ps:
 
-with pkgs.vimPlugins.nvim-treesitter-parsers;
-[
+with ps; [
   ada
   agda
   angular
@@ -51,7 +50,6 @@ with pkgs.vimPlugins.nvim-treesitter-parsers;
   graphql
   groovy
   hare
-  hare
   haskell
   hlsl
   html
@@ -99,7 +97,6 @@ with pkgs.vimPlugins.nvim-treesitter-parsers;
   readline
   regex
   roc
-  roc
   ruby
   rust
   scala
@@ -122,7 +119,6 @@ with pkgs.vimPlugins.nvim-treesitter-parsers;
   vhdl
   vim
   vimdoc
-  xml
   xml
   yaml
   zig
