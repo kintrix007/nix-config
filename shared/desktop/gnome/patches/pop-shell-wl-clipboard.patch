@@ -1,0 +1,40 @@
+From 6f8694fe9b48b825e6a77151a516358762eecc7f Mon Sep 17 00:00:00 2001
+From: Siddh Raman Pant <25429745+siddhpant@users.noreply.github.com>
+Date: Fri, 3 Jul 2026 16:09:48 +0530
+Subject: [PATCH] src/config: Add exceptions for wl-clipboard.
+
+wl-clipboard invisible window (literally just a dot shows up) can cause
+the tiler to make it take an entire window worth of space, and it is
+supposed to be immediately closed so we see a tiling flicker. And also
+sometimes the window dangles (there is an open bug for it), so it takes
+up unnecessary space.
+
+This window is not supposed to be tiled, in fact it has skip-taskbar
+flag set. Let's add exceptions for it.
+
+Closes: #1819
+Signed-off-by: Siddh Raman Pant <25429745+siddhpant@users.noreply.github.com>
+---
+ src/config.ts | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/config.ts b/src/config.ts
+index 440d4ec0..9db10cf5 100644
+--- a/src/config.ts
++++ b/src/config.ts
+@@ -59,6 +59,7 @@ export const DEFAULT_FLOAT_RULES: Array<FloatRule> = [
+     { class: 'zoom' },
+     { class: '^.*action=join.*$' },
+     { class: 'gjs' },
++    { class: 'io.github.bugaevc.wl-clipboard' },
+ ];
+ 
+ export interface WindowRule {
+@@ -77,6 +78,7 @@ export const SKIPTASKBAR_EXCEPTIONS: Array<WindowRule> = [
+     { class: 'Guake' },
+     { class: 'Com.github.amezin.ddterm' },
+     { class: 'plank' },
++    { class: 'io.github.bugaevc.wl-clipboard' },
+ ];
+ 
+ export interface FloatRule {

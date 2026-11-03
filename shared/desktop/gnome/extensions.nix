@@ -1,5 +1,15 @@
 { pkgs, ... }:
 
+let
+  # Fix bug of resizing window when yanking to system clipboard with neovim.
+  # Issue: https://github.com/pop-os/shell/issues/1819
+  pop-shell-patched = pkgs.gnomeExtensions.pop-shell.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [
+      # Patch from <https://github.com/pop-os/shell/pull/1821/changes/6f8694fe9b48b825e6a77151a516358762eecc7f>
+      ./patches/pop-shell-wl-clipboard.patch
+    ];
+  });
+in
 {
   environment.systemPackages = with pkgs.gnomeExtensions; [
     appindicator
@@ -7,9 +17,7 @@
     blur-my-shell
     color-picker
     kmonad-toggle
-    # NixOS 26.05 ships a pop-shell incompatible with its GNOME version...
-    # Make sure to use local nixpkgs and cherry-pick the fix from unstable.
-    pop-shell
+    pop-shell-patched
 
     # Used to be default
     pkgs.gnome-shell-extensions
