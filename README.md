@@ -33,3 +33,6 @@ vim configuration.nix  # Set host
 # TODO
 
 Look into tuned-ppd
+
+Setup nix-sops to encrypt vpn connection -- would make it trivial to publish the
+entire config without having to ignore the vpn .conf files!!
