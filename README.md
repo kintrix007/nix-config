@@ -30,9 +30,13 @@ vim configuration.nix  # Set host
 ./rebuild.sh switch --upgrade
 ```
 
-# TODO
+## TODO
 
 Look into tuned-ppd
 
 Setup nix-sops to encrypt vpn connection -- would make it trivial to publish the
 entire config without having to ignore the vpn .conf files!!
+
+`typos` for code spell-checking
+
+`reuse` for REUSE compliance-checking
