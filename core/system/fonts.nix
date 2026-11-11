@@ -16,6 +16,7 @@
     dejavu_fonts
     carlito
     roboto
+    helvetica-neue-lt-std # Basically open version of Helvetica?
 
     # Nix pixel font
     fixedsys-excelsior
@@ -23,6 +24,8 @@
     # Minecraft fonts
     monocraft
     miracode # Vectorized
+
+    nasin-nanpa # For sitelen pona
 
     # For JP, apparently?
     ipafont
