@@ -1,14 +1,32 @@
 let
   sources = import ../../npins;
-  pkgs = import sources.neovim {};
-  themes = with pkgs.vimPlugins; [
+  nvimpkgs = import sources.neovim { };
+  nvim-nightly = nvimpkgs.neovim-unwrapped.overrideAttrs {
+    version = "0.13.0-nightly";
+    doCheck = false;
+    doInstallCheck = false;
+    # installPhase wants to remove share/applications/nvim.desktop, but fails
+    postBuild = ''
+      mkdir -p $out/share/applications/
+      touch $out/share/applications/nvim.desktop
+    '';
+    src = nvimpkgs.fetchFromGitHub {
+      owner = "neovim";
+      repo = "neovim";
+      rev = "d9a842e291ae481a0fc281aaac08e89aaba432d4";
+      hash = "sha256-Yn4v5GqZubIGGLVRupm1H2GcJvRYDvJDdm6hp78BQ4c=";
+    };
+  };
+
+  themes = with nvimpkgs.vimPlugins; [
     sonokai
     kanagawa-nvim
     catppuccin-nvim
     onedarkpro-nvim
   ];
+
   plugins =
-    with pkgs.vimPlugins;
+    with nvimpkgs.vimPlugins;
     [
       nvim-lspconfig
 
@@ -51,10 +69,12 @@ let
     ]
     ++ themes;
 in
+
 {
   programs.neovim = {
     enable = true;
-    package = pkgs.neovim-unwrapped;
+    # package = nvimpkgs.neovim-unwrapped; # Use the Neovim from nvimpkgs
+    package = nvim-nightly;
     defaultEditor = true;
     viAlias = false;
     vimAlias = true;
@@ -72,7 +92,7 @@ in
     };
   };
 
-  environment.systemPackages = with pkgs; [
+  environment.systemPackages = with nvimpkgs; [
     neovide
   ];
 }
