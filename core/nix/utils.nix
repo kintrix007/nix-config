@@ -19,6 +19,7 @@
     nurl
     statix
     nix-prefetch
+    nix-prefetch-github
     nix-prefetch-scripts
 
     nix-output-monitor
