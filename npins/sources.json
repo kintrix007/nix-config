@@ -14,11 +14,11 @@
         "owner": "nix-community",
         "repo": "home-manager"
       },
-      "branch": "release-26.05",
+      "branch": "release-26.11",
       "submodules": false,
-      "revision": "6480d7d8533b88c78cc6dcda395ab89cd546e450",
-      "url": "https://github.com/nix-community/home-manager/archive/6480d7d8533b88c78cc6dcda395ab89cd546e450.tar.gz",
-      "hash": "sha256-XYoMPsqRFZ6jOaYI1KAAu8fzqif4tkCX8mhEKrViDXQ="
+      "revision": "475da2fb56cd614867ca5609822d0423463df245",
+      "url": "https://github.com/nix-community/home-manager/archive/475da2fb56cd614867ca5609822d0423463df245.tar.gz",
+      "hash": "sha256-GMsuhRbsixRg99kZt8tELXirgzTHQw5YYjYPiJDjjvE="
     },
     "neovim": {
       "type": "Channel",
@@ -36,21 +36,21 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "ec39df522f291a1da3bee80d3ff67d99c57a17b0",
-      "url": "https://github.com/NixOS/nixos-hardware/archive/ec39df522f291a1da3bee80d3ff67d99c57a17b0.tar.gz",
-      "hash": "sha256-9QjYnidlKg7EtcPkr07D3epP7I1WuVBfA5nk47+I5dc="
+      "revision": "274a526859231d19c0de183ffb3b97857461b6c8",
+      "url": "https://github.com/NixOS/nixos-hardware/archive/274a526859231d19c0de183ffb3b97857461b6c8.tar.gz",
+      "hash": "sha256-StunNPOxevK93m78TUXd9/29ICxojoQiyM+wOK4g+wo="
     },
     "nixos-unstable": {
       "type": "Channel",
       "name": "nixos-unstable",
-      "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1125864.2786a2a72088/nixexprs.tar.xz",
-      "hash": "sha256-pAEASBc6wof0S58XcSEdZoQ2iFQDkCnZwH+wFLrkd1Q="
+      "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.xz",
+      "hash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4="
     },
     "nixpkgs": {
       "type": "Channel",
-      "name": "nixos-26.05",
-      "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.15079.0dc498bfe49b/nixexprs.tar.xz",
-      "hash": "sha256-RThZ6/XvhVczW74iClJaGo9+fXjvfm5mvvzTy6hrcYU="
+      "name": "nixos-26.11",
+      "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.838.ddb397fda8b2/nixexprs.tar.xz",
+      "hash": "sha256-KeofS8xUvYMTxGo4ueBKQJrxXKbece2h7bXmiAOL+Dw="
     },
     "oldpkgs": {
       "type": "Git",

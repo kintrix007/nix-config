@@ -30,7 +30,7 @@
     # For JP, apparently?
     ipafont
     kochi-substitute
-    ttf_bitstream_vera
+    ttf-bitstream-vera
   ];
 
   fonts.fontconfig = {

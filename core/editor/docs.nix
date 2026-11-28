@@ -2,11 +2,12 @@
 
 {
   environment.systemPackages = with pkgs; [
-    texlive.combined.scheme-full
+    texliveBasic
     pandoc
-    quarto # Has nicer default formatting than pandoc
+    # quarto # Has nicer default formatting than pandoc
 
     typst
+    tinymist
     typstyle # Typst formatter
   ];
 }

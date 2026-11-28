@@ -22,7 +22,6 @@ in
     # Used to be default
     pkgs.gnome-shell-extensions
 
-    pano
     pkgs.libgda6
     pkgs.gsound
   ];

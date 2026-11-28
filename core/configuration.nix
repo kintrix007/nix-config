@@ -132,7 +132,7 @@ in
 
       # Tools for managing references in .bib files
       jabref
-      zotero
+      # zotero
 
       kdePackages.plasma-sdk # For `iconexplorer`
 

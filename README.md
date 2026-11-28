@@ -4,6 +4,10 @@
 
 Make sure to use `./rebuild.sh` instead of `nixos-rebuild`.
 
+## URGENT TODO
+
+Upgrade home-manager to 26.11
+
 ## Npins
 
 It uses `npins` now! yay!

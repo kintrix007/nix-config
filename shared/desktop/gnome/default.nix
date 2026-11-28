@@ -31,7 +31,6 @@
     gnome-contacts
     gnome-music
     gnome-connections
-    gnome-photos
     gnome-tour
     gnome-console
     # gnome-weather
@@ -44,7 +43,7 @@
   environment.systemPackages = with pkgs; [
     gnome-randr # xrandr for GNOME on Wayland
     dconf-editor
-    gnomecast
+    # gnomecast
     nautilus-python
     epiphany
     newsflash
