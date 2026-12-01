@@ -34,6 +34,12 @@ vim configuration.nix  # Set host
 ./rebuild.sh switch --upgrade
 ```
 
+## NOTES
+
+- Fix stuck key in low FPS setting on GNOME:
+  <https://github.com/ValveSoftware/Proton/issues/5294#issuecomment-1236124959>
+  (GNOME 😩)
+
 ## TODO
 
 Look into tuned-ppd
