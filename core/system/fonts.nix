@@ -16,7 +16,7 @@
     dejavu_fonts
     carlito
     roboto
-    helvetica-neue-lt-std # Basically open version of Helvetica?
+    # helvetica-neue-lt-std # Basically open version of Helvetica?
 
     # Nix pixel font
     fixedsys-excelsior

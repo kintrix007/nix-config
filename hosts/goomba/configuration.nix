@@ -19,7 +19,7 @@
 
   environment.systemPackages = with pkgs; [
     vscodium
-    jetbrains.rider
+    # jetbrains.rider
     firefox-devedition
     dbeaver-bin
 
