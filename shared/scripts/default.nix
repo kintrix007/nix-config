@@ -12,6 +12,7 @@ let
     "mkpass"
     "scrtxt"
     "ydopaste"
+    "wlr-randr-default"
   ];
   mkScriptOption = name: {
     "${name}".enable = lib.mkOption {
