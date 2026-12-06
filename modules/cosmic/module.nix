@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   options = { };
@@ -10,5 +10,9 @@
       enable = true;
       xwayland.enable = true;
     };
+
+    environment.systemPackages = with pkgs; [
+      wlr-randr
+    ];
   };
 }
