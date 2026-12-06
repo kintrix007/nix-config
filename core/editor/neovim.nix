@@ -1,6 +1,6 @@
 let
   sources = import ../../npins;
-  nvimpkgs = import sources.neovim { };
+  nvimpkgs = import sources.nvimpkgs { };
   nvim-nightly = nvimpkgs.neovim-unwrapped.overrideAttrs {
     version = "0.13.0-nightly";
     doCheck = false;
@@ -10,12 +10,7 @@ let
       mkdir -p $out/share/applications/
       touch $out/share/applications/nvim.desktop
     '';
-    src = nvimpkgs.fetchFromGitHub {
-      owner = "neovim";
-      repo = "neovim";
-      rev = "d9a842e291ae481a0fc281aaac08e89aaba432d4";
-      hash = "sha256-Yn4v5GqZubIGGLVRupm1H2GcJvRYDvJDdm6hp78BQ4c=";
-    };
+    src = sources.neovim;
   };
 
   themes = with nvimpkgs.vimPlugins; [
