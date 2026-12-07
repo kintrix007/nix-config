@@ -32,7 +32,8 @@
       "submodules": false,
       "revision": "16d361dbecd795290a6ffd99aabb901b6782070d",
       "url": "https://github.com/neovim/neovim/archive/16d361dbecd795290a6ffd99aabb901b6782070d.tar.gz",
-      "hash": "sha256-UaLPxdckAhwrqKFE1uWPWkISQilAlR9gyE2/v6gB7yg="
+      "hash": "sha256-UaLPxdckAhwrqKFE1uWPWkISQilAlR9gyE2/v6gB7yg=",
+      "frozen": true
     },
     "nixos-hardware": {
       "type": "Git",
