@@ -17,9 +17,9 @@
       },
       "branch": "release-26.11",
       "submodules": false,
-      "revision": "475da2fb56cd614867ca5609822d0423463df245",
-      "url": "https://github.com/nix-community/home-manager/archive/475da2fb56cd614867ca5609822d0423463df245.tar.gz",
-      "hash": "sha256-GMsuhRbsixRg99kZt8tELXirgzTHQw5YYjYPiJDjjvE="
+      "revision": "3be7d9ff828ecc71ea5f1228ccaa235e59c510a0",
+      "url": "https://github.com/nix-community/home-manager/archive/3be7d9ff828ecc71ea5f1228ccaa235e59c510a0.tar.gz",
+      "hash": "sha256-zybrwawu3muLEEEariE7Jb8cQQV/UyjmL5q3OzTJVmU="
     },
     "neovim": {
       "type": "Git",
@@ -44,9 +44,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "274a526859231d19c0de183ffb3b97857461b6c8",
-      "url": "https://github.com/NixOS/nixos-hardware/archive/274a526859231d19c0de183ffb3b97857461b6c8.tar.gz",
-      "hash": "sha256-StunNPOxevK93m78TUXd9/29ICxojoQiyM+wOK4g+wo="
+      "revision": "30df15cf202a5afb53eb10139ae6b8dc7ab2c920",
+      "url": "https://github.com/NixOS/nixos-hardware/archive/30df15cf202a5afb53eb10139ae6b8dc7ab2c920.tar.gz",
+      "hash": "sha256-9IrIkP24q8lL2Qz/8d5hYRzlhDS9XdkPXGpvbwTc368="
     },
     "nixos-unstable": {
       "type": "Channel",
@@ -59,8 +59,8 @@
       "type": "Channel",
       "name": "nixos-26.11",
       "artifact": "nixexprs.tar.xz",
-      "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.838.ddb397fda8b2/nixexprs.tar.xz",
-      "hash": "sha256-KeofS8xUvYMTxGo4ueBKQJrxXKbece2h7bXmiAOL+Dw="
+      "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.2320.ff8c1669a92f/nixexprs.tar.xz",
+      "hash": "sha256-xnDxh/L4PLj+cYEfC4Otfi7O0VabGMHUmFxlcRqAgJc="
     },
     "nvimpkgs": {
       "type": "Channel",
