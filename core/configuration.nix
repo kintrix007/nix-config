@@ -8,6 +8,7 @@ let
   sources = import ../npins;
   sourcesPublicAttrs = (lib.filterAttrs (k: v: !(lib.strings.hasPrefix "__" k))) sources;
   oldpkgs = import sources.oldpkgs { };
+  pkgs-unstable = import sources.nixos-unstable { };
 in
 {
   imports = [
@@ -135,6 +136,7 @@ in
       # zotero
 
       kdePackages.plasma-sdk # For `iconexplorer`
+      pkgs-unstable.ladybird
 
       authenticator
       diffpdf
