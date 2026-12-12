@@ -49,6 +49,7 @@
     breezy # A friendly version control system?
     mercurial # Another friendly version control system
     jujutsu # I wanna look into this one too
+    pijul # A NEW DVCS with commutative diffs and "correct by construction"
 
     # A Rust REPL
     evcxr
