@@ -1,3 +1,5 @@
+{ pkgs, ... }:
+
 let
   sources = import ../../npins;
   nvimpkgs = import sources.nvimpkgs { };
@@ -62,6 +64,9 @@ let
       # Text alignment commands and motions
       mini-align
 
+      # To view images using the Kitty Graphics Protocol
+      image-nvim
+
       # ????
       indent-blankline-nvim
 
@@ -107,5 +112,9 @@ in
   environment.systemPackages = [
     # Do not pin neovide to nvimpkgs
     pkgs.neovide
+
+    pkgs.imagemagick # For image rendering support
+    pkgs.ghostscript # For PDF rendering support
+    pkgs.ueberzugpp # Utility to draw images "in" terminals
   ];
 }
