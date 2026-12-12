@@ -25,13 +25,22 @@ let
     [
       nvim-lspconfig
 
+      # For Git Integration
       vim-fugitive
+      # For comment-uncomment actions
       comment-nvim
 
+      # * It is now deprecated upstream. Look into alternatives.
+      # * <https://github.com/stevearc/dressing.nvim/issues/190>
+      # For the beautiful input windows
       dressing-nvim
+
+      # File name and file content search
       telescope-nvim
       # Needed for telescope
       plenary-nvim
+
+      # Linear undo history is a relic of the past
       undotree
 
       # nvim-treesitter.withAllGrammars
@@ -43,21 +52,29 @@ let
       # Edit filesystem in a buffer
       oil-nvim
 
+      # Linter output as diagnostics
       nvim-lint
+
+      # Support for the Debug Adapter Protocol
       nvim-dap
       nvim-dap-python
 
       # Text alignment commands and motions
       mini-align
 
+      # ????
       indent-blankline-nvim
-      vim-surround
-      nvim-autopairs
-      nvim-ts-autotag
 
+      # Actions to add, change and remove surrounding characters, like brackets
+      vim-surround
+
+      # Auto-closing delimiters
+      nvim-autopairs
+      nvim-ts-autotag # Including XML tags
+
+      # Fur the beautiful bottom bar
       lualine-nvim
-      # Needed for lualine
-      nvim-web-devicons
+      nvim-web-devicons # Needed for lualine
 
       # For the KMonad configuration language
       kmonad-vim
@@ -87,7 +104,8 @@ in
     };
   };
 
-  environment.systemPackages = with nvimpkgs; [
-    neovide
+  environment.systemPackages = [
+    # Do not pin neovide to nvimpkgs
+    pkgs.neovide
   ];
 }
